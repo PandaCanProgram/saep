@@ -1,9 +1,17 @@
-<x-site-layout title="About SAEP — Society of Aerospace Engineers of the Philippines" description="Get to know the Society of Aerospace Engineers of the Philippines and the ideas behind the SAEP Journal.">
-    <div class="site-container about-page">
-        <a class="text-link back-link" href="{{ route('home') }}"><x-icon name="arrow-left" /> Back to the journal</a>
-        <section class="about-intro"><div><span class="eyebrow"><span class="status-dot"></span> The people behind the perspective</span><h1>A shared passion.<br>An open <em>horizon.</em></h1></div><p>The Society of Aerospace Engineers of the Philippines.<br>A community connected by the possibilities of flight.</p></section>
-        <div class="about-image"><img src="{{ asset('images/above-the-clouds.jpg') }}" alt="An aircraft wing over a sea of clouds" width="1400" height="600" fetchpriority="high"><span>Philippine perspectives. An aerospace outlook.</span></div>
-        <section class="about-journal" aria-labelledby="about-journal-title"><span class="eyebrow">The SAEP Journal</span><div><h2 id="about-journal-title">A place for ideas<br>to <em>take flight.</em></h2><p>The journal brings aerospace conversations into one place: engineering ideas, research perspectives, professional experiences, and the people behind them.</p><p>It is designed for thoughtful reading and useful discovery, whether you are exploring your first aerospace project or reflecting on years of experience.</p><a class="text-link" href="{{ route('home') }}#stories">Find your next perspective <x-icon name="arrow-right" /></a></div></section>
-        <section class="about-values" aria-label="Explore the journal"><article><span class="eyebrow">01 / Understand</span><h3>Explore the engineering.</h3><p>Make room for clear explanations, better questions, and the thinking behind aerospace design.</p><a class="text-link" href="{{ route('home') }}#stories">Read the journal <x-icon name="arrow-up-right" /></a></article><article><span class="eyebrow">02 / Discover</span><h3>Look a little further.</h3><p>Follow research perspectives and ideas that open a new way of looking at a familiar challenge.</p><a class="text-link" href="{{ route('home') }}#stories">Explore stories <x-icon name="arrow-up-right" /></a></article><article><span class="eyebrow">03 / Connect</span><h3>Learn from one another.</h3><p>Find the experiences and reflections that make a technical profession a human community.</p><a class="text-link" href="{{ route('home') }}#stories">Discover perspectives <x-icon name="arrow-up-right" /></a></article></section>
+<x-site-layout title="About Us — SAEP" description="Get to know the Society of Aerospace Engineers of the Philippines and meet its Board of Directors.">
+    <div class="site-container society-page society-about-page">
+        <header class="society-page-heading about-page-heading"><div><span class="eyebrow"><span class="status-dot"></span> About the society</span><h1>A shared passion.<br>An open <em>horizon.</em></h1><p>{{ config('society.name') }}.<br>A community connected by the possibilities of flight.</p></div><a class="text-link" href="#officers">Meet our officers <x-icon name="arrow-right" /></a></header>
+
+        <figure class="society-about-image society-about-artwork"><img src="{{ asset('images/saep-front.jpg') }}" alt="SAEP emblem beside the SAEP wordmark featuring an aircraft and silhouettes of people" width="994" height="500" fetchpriority="high"><figcaption>People. Ideas. A shared direction.</figcaption></figure>
+
+        <section class="society-profile" aria-labelledby="society-profile-title"><div><span class="eyebrow">Who we are</span><h2 id="society-profile-title">A community with<br>a shared <em>outlook.</em></h2></div><div><p class="society-profile-lead">{{ config('society.profile.summary') }}</p><p>{{ config('society.profile.introduction') }}</p><a class="profile-source" href="{{ config('society.profile.history_source') }}">Source: SAEP history <x-icon name="arrow-up-right" /></a><a class="text-link" href="{{ route('contact') }}">Connect with the secretariat <x-icon name="arrow-up-right" /></a></div></section>
+
+        <div class="society-values researched-values">
+            <section><span class="eyebrow">01 / Our mission</span><h2>Our mission</h2><div class="society-statement"><p>{{ config('society.profile.mission') }}</p><ul>@foreach(config('society.profile.mission_points') as $point)<li>{{ $point }}</li>@endforeach</ul></div></section>
+            <section><span class="eyebrow">02 / Our vision</span><h2>Our vision</h2><div class="society-statement">@foreach(config('society.profile.vision') as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div></section>
+        </div>
+
+        <x-officer-board :officers="$officers" :terms="$terms" :selected-term="$selectedTerm" />
     </div>
+    <x-membership-callout />
 </x-site-layout>

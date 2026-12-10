@@ -3,6 +3,44 @@
 return [
     'name' => 'Society of Aerospace Engineers of the Philippines',
     'email' => env('SAEP_CONTACT_EMAIL', 'info@saep.ph'),
+    'profile' => [
+        'summary' => 'SAEP is the Philippine professional society for aeronautical engineers, supporting the growth of the profession and its recognition in the international aviation community.',
+        'introduction' => 'Formed in 1950 by aeronautical engineering graduates led by Dr. Gregorio Y. Zara, SAEP received PRC accreditation as the national professional organization for aeronautical engineers in 1984. It is also a member of the Philippine Technological Council.',
+        'mission' => 'The Society of Aerospace Engineers of the Philippines shall develop and advance the Aeronautical Engineering profession towards its recognition in the international aviation industry through:',
+        'mission_points' => [
+            'Harmonious relationship among its members;',
+            'Recognition by relevant government agencies and non-governmental organizations.;',
+            'Advocacy of international linkages; and',
+            'Enhancement and promotion of the global competitiveness of the Filipino aeronautical engineering professionals.',
+        ],
+        'vision' => [
+            'The Society of Aerospace Engineers of the Philippines shall be geared towards the pursuit of recognition in the international aviation community.',
+            'It shall accelerate the development of high-leveled Aeronautical Engineers to make them productive members of the society.',
+        ],
+        'statements_source' => 'https://www.saep.com.ph/mission-vision/',
+        'history_source' => 'https://www.saep.com.ph/history-of-saep-board/',
+    ],
+    'faq_guide' => [
+        'travel_notes' => [
+            'WE HAVE PARTNERED WITH A LOCAL TRAVEL AGENCY COMPANY TO ASSIST WITH THE LOGISTICS AND IMMIGRATION. IF THE ASPIRANT IS OUTSIDE UAE, HE/SHE IS REQUIRED TO APPLY FOR A VISA AND MUST BE APPLIED AT LEAST 30 DAYS BEFORE THE TARGET TRAVEL.',
+            'SHOULD THERE BE A LOT OF ASPIRANTS OUTSIDE THE UAE, SAEP-EMEA WILL ARRANGE FOR A SUITABLE ACCOMMODATION AND TRANSFERS TO ENSURE SECURITY OF ALL ASPIRANTS.',
+            'IT IS ADVISABLE TO GATHER AT LEAST 10 ASPIRANTS TO AVAIL GROUP BOOKING FARES.',
+            'A FORMAL BRIEFING SHALL BE CONDUCTED PRIOR TO DEPARTURE FROM THE PHILIPPINES.',
+        ],
+        'documents' => ['PASSPORT COPY (MUST BE MORE THAN 6 MONTHS VALID)', '2X2 PICTURE WHITE BACKGROUND', 'HOTEL BOOKING', 'ROUNDTRIP TICKET'],
+    ],
+    'faqs' => [
+        ['question' => 'I JUST TOOK THE RECENT AERO BOARD EXAMINATION LAST 2024, CAN I APPLY FOR THE JUNE 2025 BOARD EXAM IN ABU DHABI, UAE?', 'answer' => 'YES'],
+        ['question' => 'I LIVE/WORK IN ANOTHER COUNTRY/ IN THE PHILIPPINES, CAN I FLY TO THE UAE AND TAKE THE AERO BOARD EXAMINATION?', 'answer' => 'YES IT IS POSSIBLE. AS LONG AS YOU WILL BE IN THE COUNTRY DURING THE FACE TO FACE INTERVIEW WITH PRC AND BOARD EXAMINATION.'],
+        ['question' => 'IDEALLY, WHEN DO I HAVE TO BE IN UAE?', 'answer' => 'PRC INTERVIEW IS NORMALLY AROUND 7 DAYS BEFORE THE EXAMINATION DATE. IT WOULD BE ADVISABLE TO BE IN THE COUNTRY 2-3 DAYS PRIOR TO THIS TO ADJUST IN THE TIME ZONE AND WEATHER.'],
+        ['question' => 'APART FROM THE PRC REGISTRATION, IS THERE ANY OTHER EXPENSES THAT I HAVE TO ANTICIPATE?', 'answer' => '100 AED FOR PPO-UAE MEMBERSHIP. TAKE ACCOUNT ALSO THE EXPENSES LIKE FLIGHT TICKETS, VISA FEE, HOTEL AND/OR TRANSFERS AS REQUIRED.'],
+        ['question' => 'I LIVE IN DUBAI, CAN I SELECT DUBAI EXAMINATION CENTER INSTEAD OF ABU DHABI?', 'answer' => 'YES. HOWEVER, DUE TO OUR LIMITED NUMBER, IT WOULD BE DIFFICULT TO ASSIST BOTH IN ABU DHABI AND IN DUBAI. WE SUGGEST TO TAKE THE MAIN TESTING CENTER THAT IS ABU DHABI SO WE CAN PROVIDE MAXIMUM SUPPORT.'],
+        ['question' => 'IS THE EXAM FORMAT THE SAME IN THE PHILIPPINES?', 'answer' => 'YES. ALL SUBJECTS AND DIFFICULTY WILL BE THE SAME.'],
+        ['question' => 'IF I PASSED THE SPLE EXAM IN THE UAE, WILL I BE ABLE TO APPLY FOR MY PRC LICENSE?', 'answer' => 'YES. IT WOULD BE THE SAME LICENSE REGISTERED UNDER THE PHILIPPINES NOT UNDER UAE.'],
+        ['question' => 'IT’S MY FIRST TIME IN THE UAE, CAN SAEP-EMEA PROVIDE ASSISTANCE?', 'answer' => 'YES, WE CAN ASSIST ON THE FLIGHT TICKETS, ACCOMMODATION, VISA, TRANSFERS ETC. WE WILL CONDUCT AN ONLINE BRIEFING AS WELL PRIOR TO FLYING TO THE UAE ESPECIALLY FOR FIRST TIMERS.'],
+        ['question' => 'CAN I STAY LONGER TO STAY WITH MY FAMILY / FRIENDS / LOOK FOR JOB OPPORTUNITIES?', 'answer' => 'YES, AS LONG AS YOU WILL EXIT THE COUNTRY OR CHANGE VISA STATUS BEFORE THE VISA EXPIRATION.'],
+        ['question' => 'I AM WORRIED ABOUT PHILIPPINE IMMIGRATION DUE TO OFFLOADING.', 'answer' => 'WE WILL ENSURE ALL DOCUMENTS ARE COMPLETE FROM BOTH SIDES INCLUDING OFFICIAL ENDORSEMENTS TO ENSURE SMOOTH EXIT OF THE COUNTRY.'],
+    ],
     'phones' => [
         ['label' => '(+63) 2 986 5533', 'number' => '+6329865533'],
         ['label' => '(+63) 906 412 7263', 'number' => '+639064127263'],

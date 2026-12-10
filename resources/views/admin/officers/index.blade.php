@@ -9,5 +9,5 @@
             @endforelse
         </tbody></table></div>@if($officers->hasPages())<div class="admin-pagination">{{ $officers->links() }}</div>@endif
     </section>
-    <p class="admin-help admin-list-note">The newest visible board term appears first on the website. Earlier terms remain available in the officers page’s term selector.</p>
+    <p class="admin-help admin-list-note">The newest visible board term appears first on the website. Earlier terms remain available in the About Us page’s term selector.</p>
 </x-admin-layout>

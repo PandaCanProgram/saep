@@ -20,9 +20,8 @@
             <nav aria-label="Administration">
                 <a href="{{ route('admin.dashboard') }}" @if($section === 'overview') aria-current="page" @endif><span aria-hidden="true">◫</span> Overview</a>
                 @foreach(\App\Models\Article::CONTENT_TYPES as $key => $label)
-                    <a href="{{ route('admin.articles.index', ['type' => $key]) }}" @if($section === $key) aria-current="page" @endif><span aria-hidden="true">{{ ['blogs' => '≡', 'news' => '▤', 'announcements' => '◉'][$key] }}</span> {{ $label }}</a>
+                    <a href="{{ route('admin.articles.index', ['type' => $key]) }}" @if($section === $key) aria-current="page" @endif><span aria-hidden="true">▤</span> {{ $label }}</a>
                 @endforeach
-                <a href="{{ route('admin.events.index') }}" @if($section === 'events') aria-current="page" @endif><span aria-hidden="true">▦</span> Events</a>
                 <a href="{{ route('admin.officers.index') }}" @if($section === 'officers') aria-current="page" @endif><span aria-hidden="true">◎</span> Officers</a>
             </nav>
             <div class="admin-sidebar-bottom">

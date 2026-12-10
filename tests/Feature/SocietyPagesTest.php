@@ -11,7 +11,7 @@ class SocietyPagesTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    public function test_news_page_shows_published_news_and_announcements(): void
+    public function test_news_page_shows_only_published_news(): void
     {
         $this->freezeTime();
         Article::factory()->published()->create(['category' => 'news', 'title' => 'Society news story']);
@@ -21,28 +21,30 @@ class SocietyPagesTest extends TestCase
 
         $response = $this->get(route('news.index'));
 
-        $response->assertOk()->assertSee('Society news story')->assertSee('Important member notice')
+        $response->assertOk()->assertSee('Society news story')->assertSee('Back to home')
+            ->assertSee('<a class="text-link back-link" href="'.route('home').'#news">', false)
+            ->assertDontSee('Important member notice')
             ->assertDontSee('An engineering blog story')->assertDontSee('A draft news item');
     }
 
-    public function test_announcements_can_be_filtered_from_the_news_feed(): void
+    public function test_retired_announcements_filter_is_rejected(): void
     {
         $this->freezeTime();
         Article::factory()->published()->create(['category' => 'news', 'title' => 'An ordinary news story']);
         Article::factory()->published()->create(['category' => 'announcements', 'title' => 'A society announcement']);
 
-        $response = $this->get(route('news.index', ['category' => 'announcements']));
+        $response = $this->getJson(route('news.index', ['category' => 'announcements']));
 
-        $response->assertOk()->assertSee('A society announcement')->assertDontSee('An ordinary news story');
+        $response->assertUnprocessable()->assertJsonValidationErrors('category');
     }
 
-    public function test_officers_page_identifies_the_provided_term(): void
+    public function test_about_page_identifies_the_provided_officer_term(): void
     {
         $this->seed(OfficerSeeder::class);
-        $response = $this->get(route('officers'));
+        $response = $this->get(route('about'));
 
         $response->assertOk()->assertSee('2024–2025')->assertSee('Dr. Jay Jack R. Manzano')
-            ->assertSee('President')->assertSee('View original board roster');
+            ->assertSee('President')->assertDontSee('View original board roster');
     }
 
     public function test_membership_page_includes_the_decoded_application_link_and_qr(): void

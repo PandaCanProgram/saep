@@ -22,19 +22,19 @@ class AdminOfficerTest extends TestCase
         $this->post(route('admin.officers.store'), $this->officerData(['image' => UploadedFile::fake()->image('portrait.jpg')]))->assertSessionHasNoErrors();
         $officer = Officer::query()->sole();
         $firstImage = $officer->image;
-        $this->get(route('officers'))->assertOk()->assertSee('Engr. Maria Santos')->assertSee($firstImage);
-        $this->get(route('home'))->assertOk()->assertSee('Engr. Maria Santos');
+        $this->get(route('about'))->assertOk()->assertSee('Engr. Maria Santos')->assertSee($firstImage);
+        $this->get(route('home'))->assertOk()->assertDontSee('Engr. Maria Santos');
         $this->get(route('admin.officers.edit', $officer))->assertOk()->assertSee('Engr. Maria Santos');
         $this->put(route('admin.officers.update', $officer), $this->officerData(['name' => 'Engr. Maria S. Santos', 'image' => UploadedFile::fake()->image('replacement.png')]))->assertSessionHasNoErrors();
         $officer->refresh();
         Storage::disk('public')->assertMissing(substr($firstImage, 6));
         Storage::disk('public')->assertExists(substr($officer->image, 6));
-        $this->get(route('officers'))->assertSee('Engr. Maria S. Santos')->assertSee($officer->image);
+        $this->get(route('about'))->assertSee('Engr. Maria S. Santos')->assertSee($officer->image);
         $this->get(route('admin.officers.index', ['q' => 'Maria']))->assertOk()->assertSee('Engr. Maria S. Santos');
         $this->delete(route('admin.officers.destroy', $officer))->assertRedirect(route('admin.officers.index'));
         $this->assertModelMissing($officer);
         Storage::disk('public')->assertMissing(substr($officer->image, 6));
-        $this->get(route('officers'))->assertOk()->assertDontSee('Engr. Maria S. Santos');
+        $this->get(route('about'))->assertOk()->assertDontSee('Engr. Maria S. Santos');
     }
 
     public function test_latest_visible_term_is_default_and_previous_terms_remain_accessible(): void
@@ -42,10 +42,10 @@ class AdminOfficerTest extends TestCase
         Officer::factory()->create(['name' => 'Previous board president', 'term_start' => 2024, 'term_end' => 2025]);
         Officer::factory()->create(['name' => 'Current board president', 'term_start' => 2026, 'term_end' => 2027]);
         Officer::factory()->create(['name' => 'Hidden future board', 'term_start' => 2028, 'term_end' => 2029, 'is_visible' => false]);
-        $this->get(route('officers'))->assertOk()->assertSee('Current board president')->assertDontSee('Previous board president')->assertDontSee('Hidden future board')->assertDontSee('View original board roster');
-        $this->get(route('home'))->assertOk()->assertSee('Current board president')->assertDontSee('Previous board president')->assertDontSee('Hidden future board');
-        $this->get(route('officers', ['term' => '2024-2025']))->assertOk()->assertSee('Previous board president')->assertDontSee('Current board president');
-        $this->get(route('officers', ['term' => '2000-2001']))->assertNotFound();
+        $this->get(route('about'))->assertOk()->assertSee('Current board president')->assertDontSee('Previous board president')->assertDontSee('Hidden future board')->assertDontSee('View original board roster');
+        $this->get(route('home'))->assertOk()->assertDontSee('Current board president')->assertDontSee('Previous board president')->assertDontSee('Hidden future board');
+        $this->get(route('about', ['term' => '2024-2025']))->assertOk()->assertSee('Previous board president')->assertDontSee('Current board president');
+        $this->get(route('about', ['term' => '2000-2001']))->assertNotFound();
     }
 
     public function test_hidden_officers_do_not_appear_and_sort_order_controls_roster_order(): void
@@ -53,7 +53,7 @@ class AdminOfficerTest extends TestCase
         Officer::factory()->create(['name' => 'Third officer', 'sort_order' => 3]);
         Officer::factory()->create(['name' => 'First officer', 'sort_order' => 0]);
         Officer::factory()->create(['name' => 'Private officer', 'is_visible' => false]);
-        $this->get(route('officers'))->assertOk()->assertSeeInOrder(['First officer', 'Third officer'])->assertDontSee('Private officer');
+        $this->get(route('about'))->assertOk()->assertSeeInOrder(['First officer', 'Third officer'])->assertDontSee('Private officer');
     }
 
     public function test_admin_can_hide_an_officer_and_remove_the_original_poster_photo(): void
@@ -67,7 +67,7 @@ class AdminOfficerTest extends TestCase
         $this->assertNull($officer->portrait_left);
         $this->assertNull($officer->portrait_top);
         $this->assertFalse($officer->is_visible);
-        $this->get(route('officers'))->assertDontSee($officer->name);
+        $this->get(route('about'))->assertDontSee($officer->name);
     }
 
     public function test_invalid_term_and_unsafe_upload_preserve_the_existing_profile(): void

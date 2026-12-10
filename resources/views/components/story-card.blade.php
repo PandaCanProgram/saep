@@ -6,10 +6,10 @@
     </a>
     <div class="story-card-content">
         @if($article->is_demo)
-            <div class="story-kicker"><span>Sample article</span></div>
+            <div class="story-kicker"><span>Sample update</span></div>
         @endif
         <h3><a href="{{ route('articles.show', $article) }}">{{ $article->title }}</a></h3>
         <p>{{ $article->excerpt }}</p>
-        <div class="story-meta"><span>{{ $article->is_demo ? 'Sample editorial' : $article->author_name }}</span><span aria-hidden="true">·</span><time datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->format('M j, Y') }}</time></div>
+        <div class="story-meta"><span>{{ $article->is_demo ? 'Sample content' : $article->author_name }}</span><span aria-hidden="true">·</span><time datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->format('M j, Y') }}</time></div>
     </div>
 </article>

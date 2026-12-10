@@ -1,6 +1,6 @@
 @php
     $editing = $article->exists;
-    $kind = $type === 'blogs' ? 'blog post' : ($type === 'news' ? 'news item' : 'announcement');
+    $kind = 'news item';
     $value = fn (string $key, mixed $default = '') => is_scalar(old($key, $default)) ? old($key, $default) : '';
 @endphp
 <x-admin-layout :title="($editing ? 'Edit ' : 'New ').$kind" :section="$type">
@@ -13,7 +13,7 @@
         @if($editing) @method('PUT') @endif
         <input type="hidden" name="type" value="{{ $type }}">
         <div class="admin-editor-main">
-            <section class="admin-panel admin-form"><h2>The story</h2>
+            <section class="admin-panel admin-form"><h2>The update</h2>
                 <div class="form-field"><label for="title">Title <span>*</span></label><input id="title" name="title" value="{{ $value('title', $article->title) }}" required maxlength="200" @error('title') aria-invalid="true" @enderror></div>
                 <div class="form-field"><label for="excerpt">Short introduction <span>*</span></label><textarea id="excerpt" name="excerpt" rows="3" class="admin-excerpt" required maxlength="1000" aria-describedby="excerpt-help" @error('excerpt') aria-invalid="true" @enderror>{{ $value('excerpt', $article->excerpt) }}</textarea><small id="excerpt-help">A short summary shown on story cards and in search results.</small></div>
                 <div class="form-field"><label for="content">Main content <span>*</span></label><div class="admin-writing-tools"><button type="button" class="admin-text-button" data-insert-heading="content" hidden>Add section heading</button><span>Separate paragraphs with a blank line.</span></div><textarea id="content" name="content" rows="20" class="admin-writing-area" required maxlength="100000" aria-describedby="content-help" @error('content') aria-invalid="true" @enderror>{{ $value('content', $article->content) }}</textarea><small id="content-help">Start a paragraph with ## to make it a section heading. Text is published as written; HTML is not supported.</small></div>
@@ -29,7 +29,6 @@
             <section class="admin-panel admin-form"><h2>Publishing</h2>
                 <div class="form-field"><label for="status">Status</label><select id="status" name="status"><option value="draft" @selected(old('status', $article->published_at ? 'published' : 'draft') === 'draft')>Draft — keep private</option><option value="published" @selected(old('status', $article->published_at ? 'published' : 'draft') === 'published')>Published</option></select></div>
                 <input type="hidden" name="is_featured" value="0">
-                @if($type === 'blogs')<label class="admin-checkbox"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $article->is_featured))> Feature on the homepage</label>@endif
                 <button class="button button-dark" type="submit">{{ $editing ? 'Save changes' : 'Create post' }} <x-icon name="arrow-right" /></button><p class="admin-help">Published posts appear as soon as you save. Drafts stay private.</p>
             </section>
         </aside>

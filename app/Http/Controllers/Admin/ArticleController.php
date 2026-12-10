@@ -18,10 +18,10 @@ class ArticleController extends Controller
     public function index(Request $request): View
     {
         $filters = $request->validate(['type' => ['sometimes', Rule::in(array_keys(Article::CONTENT_TYPES))], 'q' => ['nullable', 'string', 'max:120']]);
-        $type = $filters['type'] ?? 'blogs';
+        $type = $filters['type'] ?? 'news';
         $search = trim($filters['q'] ?? '');
         $articles = Article::query()
-            ->when($type === 'blogs', fn ($query) => $query->whereNotIn('category', array_keys(Article::NEWS_CATEGORIES)), fn ($query) => $query->where('category', $type))
+            ->where('category', $type)
             ->when($search !== '', fn ($query) => $query->whereLike('title', '%'.$search.'%'))
             ->latest('updated_at')->orderByDesc('id')->paginate(12)->withQueryString();
 
@@ -31,7 +31,7 @@ class ArticleController extends Controller
     public function create(Request $request): View
     {
         $filters = $request->validate(['type' => ['sometimes', Rule::in(array_keys(Article::CONTENT_TYPES))]]);
-        $type = $filters['type'] ?? 'blogs';
+        $type = $filters['type'] ?? 'news';
         $article = new Article;
 
         return view('admin.articles.form', compact('article', 'type'));
@@ -47,11 +47,15 @@ class ArticleController extends Controller
 
     public function edit(Article $article): View
     {
+        abort_unless($article->isNewsUpdate(), 404);
+
         return view('admin.articles.form', ['article' => $article, 'type' => $article->contentType()]);
     }
 
     public function update(ArticleRequest $request, Article $article, ContentImages $images): RedirectResponse
     {
+        abort_unless($article->isNewsUpdate(), 404);
+
         $this->save($request, $article, $images);
 
         return redirect()->route('admin.articles.edit', $article)->with('status', 'Post updated.');
@@ -59,6 +63,8 @@ class ArticleController extends Controller
 
     public function destroy(Article $article, ContentImages $images): RedirectResponse
     {
+        abort_unless($article->isNewsUpdate(), 404);
+
         $type = $article->contentType();
         $image = $article->image;
         $article->delete();
@@ -69,6 +75,8 @@ class ArticleController extends Controller
 
     public function preview(Article $article): View
     {
+        abort_unless($article->isNewsUpdate(), 404);
+
         return view('articles.show', ['article' => $article, 'relatedArticles' => collect(), 'previewMode' => true]);
     }
 

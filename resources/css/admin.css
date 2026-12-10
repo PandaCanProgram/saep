@@ -207,3 +207,6 @@
     .admin-footer { padding-inline: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .admin-body *, .admin-body *::before, .admin-body *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+.admin-stats-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .admin-stats-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .admin-stats-two .admin-stat:last-child { grid-column: auto; } }

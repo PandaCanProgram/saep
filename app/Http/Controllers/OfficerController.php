@@ -16,6 +16,6 @@ class OfficerController extends Controller
         abort_if(isset($filters['term']) && $selectedTerm === null, 404);
         $officers = $selectedTerm ? Officer::visible()->where('term_start', $selectedTerm->term_start)->where('term_end', $selectedTerm->term_end)->orderBy('sort_order')->orderBy('id')->get() : collect();
 
-        return view('officers', compact('officers', 'terms', 'selectedTerm'));
+        return view('about', compact('officers', 'terms', 'selectedTerm'));
     }
 }

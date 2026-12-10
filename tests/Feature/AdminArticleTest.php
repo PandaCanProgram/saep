@@ -17,7 +17,7 @@ class AdminArticleTest extends TestCase
     /** @return array<string, array{string, string}> */
     public static function contentTypes(): array
     {
-        return ['blog' => ['blogs', 'blogs'], 'news' => ['news', 'news'], 'announcement' => ['announcements', 'announcements']];
+        return ['news' => ['news', 'news']];
     }
 
     #[DataProvider('contentTypes')]
@@ -62,14 +62,14 @@ class AdminArticleTest extends TestCase
     public function test_editing_preserves_existing_author_category_address_and_publication_date(): void
     {
         $this->travelTo('2026-12-09 02:30:00');
-        $article = Article::factory()->published()->create(['slug' => 'original-story', 'author_name' => 'Original author', 'category' => 'research', 'published_at' => '2026-11-01 04:00:00']);
+        $article = Article::factory()->published()->create(['slug' => 'original-story', 'author_name' => 'Original author', 'category' => 'news', 'published_at' => '2026-11-01 04:00:00']);
         $this->actingAs(User::factory()->admin()->create())->put(route('admin.articles.update', $article), $this->postData(['title' => 'A revised title', 'status' => 'published', 'slug' => 'unwanted-new-address', 'author_name' => 'Different author', 'category' => 'news', 'published_at' => '2030-01-01T09:00']))->assertSessionHasNoErrors()->assertRedirect(route('admin.articles.edit', $article));
 
         $article->refresh();
         $this->assertSame('A revised title', $article->title);
         $this->assertSame('original-story', $article->slug);
         $this->assertSame('Original author', $article->author_name);
-        $this->assertSame('research', $article->category);
+        $this->assertSame('news', $article->category);
         $this->assertSame('2026-11-01 04:00:00', $article->published_at->format('Y-m-d H:i:s'));
         $this->get(route('articles.show', $article))->assertOk()->assertSee('A revised title');
     }
@@ -82,7 +82,7 @@ class AdminArticleTest extends TestCase
         $article = Article::query()->sole();
         $this->assertSame('an-aerospace-update', $article->slug);
         $this->assertSame('SAEP Editor', $article->author_name);
-        $this->assertSame('blogs', $article->category);
+        $this->assertSame('news', $article->category);
         $this->assertSame('2026-12-09 02:30:00', $article->published_at->format('Y-m-d H:i:s'));
     }
 
@@ -102,7 +102,7 @@ class AdminArticleTest extends TestCase
 
     public function test_unpublishing_removes_a_post_from_public_pages(): void
     {
-        $article = Article::factory()->published()->create(['slug' => 'an-aerospace-update', 'category' => 'engineering']);
+        $article = Article::factory()->published()->create(['slug' => 'an-aerospace-update', 'category' => 'news']);
         $this->actingAs(User::factory()->admin()->create())->put(route('admin.articles.update', $article), $this->postData())->assertSessionHasNoErrors();
         $this->assertNull($article->fresh()->published_at);
         $this->get(route('articles.show', $article))->assertNotFound();
@@ -149,19 +149,19 @@ class AdminArticleTest extends TestCase
 
     public function test_invalid_fields_preserve_existing_content(): void
     {
-        $article = Article::factory()->create(['slug' => 'an-aerospace-update', 'title' => 'Keep this title']);
+        $article = Article::factory()->create(['slug' => 'an-aerospace-update', 'title' => 'Keep this title', 'category' => 'news']);
         $this->actingAs(User::factory()->admin()->create());
         $this->put(route('admin.articles.update', $article), $this->postData(['title' => '', 'type' => 'invalid', 'status' => 'anything']))->assertSessionHasErrors(['title', 'type', 'status']);
         $this->assertSame('Keep this title', $article->fresh()->title);
         $this->assertDatabaseCount('articles', 1);
     }
 
-    public function test_type_filters_and_search_keep_news_out_of_blog_list(): void
+    public function test_news_list_excludes_archived_blogs_and_announcements(): void
     {
         Article::factory()->create(['title' => 'A specific blog', 'category' => 'engineering']);
         Article::factory()->create(['title' => 'A specific news', 'category' => 'news']);
         Article::factory()->create(['title' => 'A specific announcement', 'category' => 'announcements']);
-        $this->actingAs(User::factory()->admin()->create())->get(route('admin.articles.index', ['type' => 'blogs', 'q' => 'specific']))->assertOk()->assertSee('A specific blog')->assertDontSee('A specific news')->assertDontSee('A specific announcement');
+        $this->actingAs(User::factory()->admin()->create())->get(route('admin.articles.index', ['type' => 'news', 'q' => 'specific']))->assertOk()->assertSee('A specific news')->assertDontSee('A specific blog')->assertDontSee('A specific announcement');
         $this->get(route('admin.articles.index', ['type' => 'news']))->assertOk()->assertSee('A specific news')->assertDontSee('A specific blog');
     }
 
@@ -177,6 +177,6 @@ class AdminArticleTest extends TestCase
      */
     private function postData(array $overrides = []): array
     {
-        return [...['type' => 'blogs', 'title' => 'An aerospace update', 'excerpt' => 'A short community update.', 'content' => "The first paragraph.\n\n## Engineering for tomorrow\n\nA second paragraph.", 'status' => 'draft', 'is_featured' => false], ...$overrides];
+        return [...['type' => 'news', 'title' => 'An aerospace update', 'excerpt' => 'A short community update.', 'content' => "The first paragraph.\n\n## Engineering for tomorrow\n\nA second paragraph.", 'status' => 'draft', 'is_featured' => false], ...$overrides];
     }
 }

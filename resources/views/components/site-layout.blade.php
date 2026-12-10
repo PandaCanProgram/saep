@@ -1,6 +1,6 @@
 @props([
     'title' => 'SAEP — Society of Aerospace Engineers of the Philippines',
-    'description' => 'The home of SAEP stories, news, events, officers, and membership. Connecting the Philippine aerospace engineering community.',
+    'description' => 'Meet SAEP, read society news, explore frequently asked questions, and connect with the Philippine aerospace engineering community.',
     'image' => 'images/above-the-clouds.jpg',
 ])
 <!DOCTYPE html>
@@ -29,23 +29,13 @@
             <a href="{{ route('home') }}" aria-label="SAEP home"><x-society-brand /></a>
             <button class="icon-button mobile-menu" type="button" data-menu-toggle aria-controls="main-navigation" aria-expanded="true" aria-label="Toggle navigation" hidden><x-icon name="menu" /></button>
             <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
-                <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
-                <a href="{{ route('home') }}#stories">Blog</a>
-                <a href="{{ route('news.index') }}" @if(request()->routeIs('news.*')) aria-current="page" @endif>News</a>
-                <a href="{{ route('events.index') }}" @if(request()->routeIs('events.*')) aria-current="page" @endif>Events</a>
-                <a href="{{ route('officers') }}" @if(request()->routeIs('officers')) aria-current="page" @endif>Officers</a>
-                <a href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact</a>
-                <a class="search-toggle" href="#journal-search" data-search-toggle aria-controls="search-panel" aria-expanded="true" aria-label="Search stories"><x-icon name="search" /></a>
-                <a class="button button-yellow header-cta" href="{{ route('membership') }}">Membership <x-icon name="arrow-up-right" /></a>
+                <a href="{{ route('home') }}#home" data-section-link="home" @if(request()->routeIs('home')) aria-current="location" @endif>Home</a>
+                <a href="{{ route('about') }}" data-section-link="about" @if(request()->routeIs('about')) aria-current="page" @endif>About Us</a>
+                <a href="{{ route('home') }}#news" data-section-link="news" @if(request()->routeIs('news.*', 'articles.*')) aria-current="page" @endif>News</a>
+                <a href="{{ route('home') }}#faqs" data-section-link="faqs" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQs</a>
+                <a href="{{ route('home') }}#contacts" data-section-link="contacts" @if(request()->routeIs('contact')) aria-current="page" @endif>Contacts</a>
+                <a class="button button-dark header-cta" href="{{ route('membership') }}" @if(request()->routeIs('membership')) aria-current="page" @endif>Membership <x-icon name="arrow-up-right" /></a>
             </nav>
-        </div>
-        <div id="search-panel" class="search-panel" data-search-panel>
-            <form action="{{ route('home') }}#stories" method="GET" role="search" class="site-container search-form">
-                <label for="journal-search" class="sr-only">Search stories by title, excerpt, or author</label>
-                <x-icon name="search" />
-                <input id="journal-search" name="q" type="search" value="{{ is_string(request('q')) ? request('q') : '' }}" maxlength="120" placeholder="Search the SAEP journal…">
-                <button class="button button-dark" type="submit">Search <x-icon name="arrow-right" /></button>
-            </form>
         </div>
     </header>
     <main id="main-content">{{ $slot }}</main>
@@ -53,8 +43,8 @@
         <div class="site-container footer-top">
             <div class="footer-identity"><a href="{{ route('home') }}"><x-society-brand /></a><p>Connecting the people and ideas<br>behind Philippine aerospace.</p></div>
             <div class="footer-links">
-                <div><span class="eyebrow">Explore</span><a href="{{ route('home') }}#stories">Blog & insights</a><a href="{{ route('news.index') }}">News & announcements</a><a href="{{ route('events.index') }}">Events</a></div>
-                <div><span class="eyebrow">The society</span><a href="{{ route('about') }}">About SAEP</a><a href="{{ route('officers') }}">Officers</a><a href="{{ route('membership') }}">Membership</a></div>
+                <div><span class="eyebrow">Explore</span><a href="{{ route('home') }}">Home</a><a href="{{ route('news.index') }}">News</a><a href="{{ route('faqs') }}">FAQs</a></div>
+                <div><span class="eyebrow">The society</span><a href="{{ route('about') }}">About Us</a><a href="{{ route('about') }}#officers">Our officers</a><a href="{{ route('membership') }}">Membership</a></div>
                 <div><span class="eyebrow">Get in touch</span><a href="{{ route('contact') }}">Contact the secretariat</a><a href="mailto:{{ config('society.email') }}">{{ config('society.email') }}</a><a href="{{ route('membership') }}#membership-qr">Scan to apply</a></div>
             </div>
         </div>

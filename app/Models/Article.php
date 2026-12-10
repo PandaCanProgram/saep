@@ -26,9 +26,14 @@ class Article extends Model
         'announcements' => 'Announcements',
     ];
 
-    public const NEWS_CATEGORIES = ['news' => 'News', 'announcements' => 'Announcements'];
+    public const NEWS_CATEGORIES = ['news' => 'News'];
 
-    public const CONTENT_TYPES = ['blogs' => 'Blog posts', 'news' => 'News', 'announcements' => 'Announcements'];
+    public const CONTENT_TYPES = ['news' => 'News'];
+
+    public function isNewsUpdate(): bool
+    {
+        return array_key_exists($this->category, self::NEWS_CATEGORIES);
+    }
 
     public function contentType(): string
     {

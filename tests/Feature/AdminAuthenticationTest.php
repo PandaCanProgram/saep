@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Article;
 use App\Models\Officer;
-use App\Models\SocietyEvent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -16,22 +15,21 @@ class AdminAuthenticationTest extends TestCase
 
     public function test_guests_are_sent_to_sign_in_for_every_admin_section(): void
     {
-        foreach (['admin.dashboard', 'admin.articles.index', 'admin.articles.create', 'admin.events.index', 'admin.events.create', 'admin.officers.index', 'admin.officers.create', 'admin.password.edit'] as $route) {
+        foreach (['admin.dashboard', 'admin.articles.index', 'admin.articles.create', 'admin.officers.index', 'admin.officers.create', 'admin.password.edit'] as $route) {
             $this->get(route($route))->assertRedirect(route('login'));
         }
     }
 
     public function test_regular_accounts_cannot_access_any_content_actions(): void
     {
-        $article = Article::factory()->create();
-        $event = SocietyEvent::factory()->create();
+        $article = Article::factory()->create(['category' => 'news']);
         $officer = Officer::factory()->create();
         $this->actingAs(User::factory()->create());
 
-        foreach (['admin.dashboard', 'admin.articles.index', 'admin.events.index', 'admin.officers.index', 'admin.password.edit'] as $route) {
+        foreach (['admin.dashboard', 'admin.articles.index', 'admin.officers.index', 'admin.password.edit'] as $route) {
             $this->get(route($route))->assertForbidden();
         }
-        foreach (['articles' => $article, 'events' => $event, 'officers' => $officer] as $resource => $model) {
+        foreach (['articles' => $article, 'officers' => $officer] as $resource => $model) {
             $this->get(route('admin.'.$resource.'.create'))->assertForbidden();
             $this->get(route('admin.'.$resource.'.edit', $model))->assertForbidden();
             $this->post(route('admin.'.$resource.'.store'), [])->assertForbidden();
@@ -40,7 +38,6 @@ class AdminAuthenticationTest extends TestCase
             $this->assertModelExists($model);
         }
         $this->get(route('admin.articles.preview', $article))->assertForbidden();
-        $this->get(route('admin.events.preview', $event))->assertForbidden();
         $this->put(route('admin.password.update'), [])->assertForbidden();
     }
 

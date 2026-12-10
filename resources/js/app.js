@@ -20,9 +20,7 @@ if (menuButton && navigation) {
 
     navigation.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
-            if (!link.matches('[data-search-toggle]')) {
-                setNavigation(false);
-            }
+            setNavigation(false);
         });
     });
 
@@ -30,33 +28,6 @@ if (menuButton && navigation) {
         if (event.key === 'Escape' && mobileViewport.matches && !navigation.hidden) {
             setNavigation(false);
             menuButton.focus();
-        }
-    });
-}
-
-const searchToggle = document.querySelector('[data-search-toggle]');
-const searchPanel = document.querySelector('[data-search-panel]');
-const searchInput = document.getElementById('journal-search');
-
-if (searchToggle && searchPanel && searchInput) {
-    searchPanel.hidden = true;
-    searchToggle.setAttribute('aria-expanded', 'false');
-
-    searchToggle.addEventListener('click', (event) => {
-        event.preventDefault();
-        searchPanel.hidden = !searchPanel.hidden;
-        searchToggle.setAttribute('aria-expanded', String(!searchPanel.hidden));
-
-        if (!searchPanel.hidden) {
-            searchInput.focus();
-        }
-    });
-
-    searchPanel.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            searchPanel.hidden = true;
-            searchToggle.setAttribute('aria-expanded', 'false');
-            searchToggle.focus();
         }
     });
 }
@@ -69,7 +40,7 @@ if (copyButton && copyStatus && navigator.clipboard?.writeText) {
     copyButton.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(window.location.href);
-            copyStatus.textContent = 'Story link copied.';
+            copyStatus.textContent = 'News link copied.';
         } catch {
             copyStatus.textContent = 'Copy the link from your browser’s address bar.';
         }
@@ -79,4 +50,40 @@ if (copyButton && copyStatus && navigator.clipboard?.writeText) {
 const errorSummary = document.querySelector('[data-error-summary]');
 if (errorSummary) {
     errorSummary.focus();
+}
+
+const sectionLinks = [...document.querySelectorAll('[data-section-link]')];
+const homeSections = [...document.querySelectorAll('[data-home-section]')];
+
+if (sectionLinks.length && homeSections.length) {
+    const setCurrentSection = (sectionId) => {
+        sectionLinks.forEach((link) => {
+            if (link.dataset.sectionLink === sectionId) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    const syncHash = () => {
+        const sectionId = window.location.hash.slice(1);
+        if (homeSections.some((section) => section.id === sectionId)) {
+            setCurrentSection(sectionId);
+        }
+    };
+
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+
+    if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+            const current = entries.find((entry) => entry.isIntersecting);
+            if (current) {
+                setCurrentSection(current.target.id);
+            }
+        }, { rootMargin: '-125px 0px -55% 0px', threshold: 0 });
+
+        homeSections.forEach((section) => sectionObserver.observe(section));
+    }
 }

@@ -4,7 +4,7 @@
 @endphp
 <x-admin-layout :title="$editing ? 'Edit officer' : 'New officer'" section="officers">
     <a class="text-link admin-back" href="{{ route('admin.officers.index') }}"><x-icon name="arrow-left" /> Officers</a>
-    <header class="admin-page-heading"><div><span class="eyebrow">Board of Directors</span><h1>{{ $editing ? 'Edit' : 'New' }} officer<em>.</em></h1><p>Put a face to the people representing the society.</p></div><a class="button button-outline" href="{{ route('officers') }}" target="_blank" rel="noopener">View officers page <x-icon name="arrow-up-right" /><span class="sr-only"> (opens in a new tab)</span></a></header>
+    <header class="admin-page-heading"><div><span class="eyebrow">Board of Directors</span><h1>{{ $editing ? 'Edit' : 'New' }} officer<em>.</em></h1><p>Put a face to the people representing the society.</p></div><a class="button button-outline" href="{{ route('about') }}#officers" target="_blank" rel="noopener">View About Us officers <x-icon name="arrow-up-right" /><span class="sr-only"> (opens in a new tab)</span></a></header>
     <x-admin-errors />
     <form action="{{ $editing ? route('admin.officers.update', $officer) : route('admin.officers.store') }}" method="POST" enctype="multipart/form-data" class="admin-editor">
         @csrf
