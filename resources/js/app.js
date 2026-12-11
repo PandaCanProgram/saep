@@ -1,6 +1,6 @@
 const menuButton = document.querySelector('[data-menu-toggle]');
 const navigation = document.getElementById('main-navigation');
-const mobileViewport = window.matchMedia('(max-width: 1000px)');
+const mobileViewport = window.matchMedia('(max-width: 1150px)');
 
 if (menuButton && navigation) {
     menuButton.hidden = false;

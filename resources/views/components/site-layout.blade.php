@@ -32,6 +32,7 @@
                 <a href="{{ route('home') }}#home" data-section-link="home" @if(request()->routeIs('home')) aria-current="location" @endif>Home</a>
                 <a href="{{ route('about') }}" data-section-link="about" @if(request()->routeIs('about')) aria-current="page" @endif>About Us</a>
                 <a href="{{ route('home') }}#news" data-section-link="news" @if(request()->routeIs('news.*', 'articles.*')) aria-current="page" @endif>News</a>
+                <a href="{{ route('members') }}" @if(request()->routeIs('members')) aria-current="page" @endif>Members</a>
                 <a href="{{ route('home') }}#faqs" data-section-link="faqs" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQs</a>
                 <a href="{{ route('home') }}#contacts" data-section-link="contacts" @if(request()->routeIs('contact')) aria-current="page" @endif>Contacts</a>
                 <a class="button button-dark header-cta" href="{{ route('membership') }}" @if(request()->routeIs('membership')) aria-current="page" @endif>Membership <x-icon name="arrow-up-right" /></a>
@@ -44,8 +45,8 @@
         <div class="site-container footer-top">
             <div class="footer-identity"><a href="{{ route('home') }}"><x-society-brand /></a><p>Connecting the people and ideas<br>behind Philippine aerospace.</p></div>
             <div class="footer-links">
-                <div><span class="eyebrow">Explore</span><a href="{{ route('home') }}">Home</a><a href="{{ route('news.index') }}">News</a><a href="{{ route('faqs') }}">FAQs</a></div>
-                <div><span class="eyebrow">The society</span><a href="{{ route('about') }}">About Us</a><a href="{{ route('about') }}#officers">Our officers</a><a href="{{ route('membership') }}">Membership</a></div>
+                <div><span class="eyebrow">Explore</span><a href="{{ route('home') }}">Home</a><a href="{{ route('news.index') }}">News</a><a href="{{ route('members') }}">Members</a><a href="{{ route('faqs') }}">FAQs</a></div>
+                <div><span class="eyebrow">The society</span><a href="{{ route('about') }}">About Us</a><a href="{{ route('about') }}#officers">Our officers</a><a href="{{ route('about') }}#network">Our network</a><a href="{{ route('membership') }}">Membership</a></div>
                 <div><span class="eyebrow">Get in touch</span><a href="{{ route('contact') }}">Contact the secretariat</a><a href="mailto:{{ config('society.email') }}">{{ config('society.email') }}</a><a href="{{ route('membership') }}#membership-qr">Scan to apply</a></div>
             </div>
         </div>

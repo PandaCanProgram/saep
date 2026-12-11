@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MemberStatisticsController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\OfficerController;
 use App\Http\Controllers\PublicImageController;
@@ -16,6 +17,7 @@ Route::get('/news/{article}', [ArticleController::class, 'show'])->name('article
 Route::get('/about', OfficerController::class)->name('about');
 Route::redirect('/officers', '/about#officers', 301)->name('officers');
 Route::view('/faqs', 'faqs')->name('faqs');
+Route::get('/members', MemberStatisticsController::class)->name('members');
 Route::view('/membership', 'membership')->name('membership');
 Route::get('/contact', [ContactMessageController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactMessageController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
@@ -38,4 +40,5 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can
     Route::get('/articles/{article}/preview', [Admin\ArticleController::class, 'preview'])->name('articles.preview');
     Route::resource('articles', Admin\ArticleController::class)->except('show');
     Route::resource('officers', Admin\OfficerController::class)->except('show');
+    Route::resource('member-sectors', Admin\MemberSectorController::class)->parameters(['member-sectors' => 'memberSector'])->except('show');
 });

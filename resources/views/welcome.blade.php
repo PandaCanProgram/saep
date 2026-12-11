@@ -20,6 +20,16 @@
             </div>
         </section>
 
+        <section class="home-network-preview" aria-labelledby="home-network-title">
+            <div class="section-heading"><div><span class="eyebrow">Across the SAEP community</span><h2 id="home-network-title">Our <em>network.</em></h2></div><a class="button button-outline" href="{{ route('about') }}#network">More about our network <x-icon name="arrow-up-right" /></a></div>
+            <div class="network-grid">
+                @foreach($networkPreview as $organization)
+                    <article class="network-card network-preview-card"><span class="eyebrow">{{ $organization['type'] }}</span><h3>{{ $organization['name'] }}</h3><p class="network-preview-description">{{ $organization['description'] }}</p></article>
+                @endforeach
+            </div>
+            <p class="network-preview-note">Explore available organization profiles and contact details.</p>
+        </section>
+
         <section id="news" data-home-section tabindex="-1" class="home-news-section society-home-news" aria-labelledby="home-news-title">
             <div class="section-heading"><div><span class="eyebrow">From the society</span><h2 id="home-news-title">Latest <em>news.</em></h2></div><a class="text-link" href="{{ route('news.index') }}">All news <x-icon name="arrow-right" /></a></div>
             <div class="related-grid">

@@ -18,13 +18,13 @@ class SiteRevisionTest extends TestCase
         preg_match('/<nav id="main-navigation".*?<\/nav>/s', $response->getContent(), $matches);
         $this->assertArrayHasKey(0, $matches);
         preg_match_all('/<a\b[^>]*>(.*?)<\/a>/s', $matches[0], $links);
-        $this->assertSame(['Home', 'About Us', 'News', 'FAQs', 'Contacts', 'Membership'], array_map(fn (string $label): string => trim(strip_tags($label)), $links[1]));
+        $this->assertSame(['Home', 'About Us', 'News', 'Members', 'FAQs', 'Contacts', 'Membership'], array_map(fn (string $label): string => trim(strip_tags($label)), $links[1]));
         preg_match_all('/href="([^"]+)"/', $matches[0], $destinations);
-        $this->assertSame([route('home').'#home', route('about'), route('home').'#news', route('home').'#faqs', route('home').'#contacts', route('membership')], $destinations[1]);
+        $this->assertSame([route('home').'#home', route('about'), route('home').'#news', route('members'), route('home').'#faqs', route('home').'#contacts', route('membership')], $destinations[1]);
         foreach (['home', 'about', 'news', 'faqs', 'contacts'] as $section) {
             $response->assertSee('id="'.$section.'" data-home-section', false);
         }
-        $response->assertSee('Our mission')->assertSee('Our vision')->assertDontSee('Read the full published mission and vision')->assertSee('More about SAEP')->assertDontSee('Sample introduction')->assertDontSee('>Blog<', false)->assertDontSee('>Events<', false);
+        $response->assertSee('Our mission')->assertSee('Our vision')->assertDontSee('Read the full published mission and vision')->assertSee('More about SAEP')->assertSee('More about our network')->assertSee(route('about').'#network')->assertDontSee('Sample introduction')->assertDontSee('>Blog<', false)->assertDontSee('>Events<', false);
     }
 
     public function test_public_pages_link_to_the_supplied_social_accounts_with_clear_accessible_labels(): void
@@ -48,8 +48,37 @@ class SiteRevisionTest extends TestCase
 
         $this->get(route('about'))->assertOk()->assertDontSee('Sample society profile')->assertSee('images/saep-front.jpg')->assertSee('Who we are')
             ->assertSee('Our mission')->assertSee('Our vision')->assertDontSee('Verbatim excerpt')->assertDontSee('https://www.saep.com.ph/mission-vision/')->assertSee('1950')->assertSee('1984')->assertSee('id="officers"', false)
-            ->assertSee('Engr. Sample President')->assertSee('President');
+            ->assertSee('Engr. Sample President')->assertSee('President')
+            ->assertSee('SAEP-EMEA')->assertSee('Engr. Edgar B. Aguilar II')->assertSee('Engr. Shyre Mejia')
+            ->assertSee('mailto:shyredeusebio@gmail.com')->assertSee('tel:+97433418442')
+            ->assertSee('Professional contact (2024 brochure)')->assertSee('Founding Governor (2025 publication)')
+            ->assertDontSee('CENTRO 2025, pages 26 and 68')->assertDontSee('HAU recognition record')->assertDontSee('Public chapter listing')->assertDontSee('SAEP-SCF organizational profile')->assertDontSee('Current details await SAEP confirmation.');
         $this->get('/officers')->assertMovedPermanently()->assertRedirect(route('about').'#officers');
+    }
+
+    public function test_network_shows_available_contacts_without_placeholder_fields_or_pending_notes(): void
+    {
+        $this->get(route('about'))->assertOk()->assertSee('SAEP-SCF - Student Chapters Federation')
+            ->assertSee('Pasay City, Philippines')->assertSee('School-Based Organizations')
+            ->assertSee('https://www.instagram.com/thesaepscf/')
+            ->assertSee('https://www.linkedin.com/company/society-of-aerospace-engineers-of-the-philippines-%E2%80%93-student-chapters-federation/')
+            ->assertSee('mailto:saephauscay2627@gmail.com')->assertDontSee('saephau2021@gmail.com')
+            ->assertSee('mailto:saepmmclstudentchapter@gmail.com')->assertSee('tel:+639457785796')
+            ->assertSee('0945 778 5796')->assertSee('June 16, 2018')->assertDontSee('Current chapter accreditation')->assertDontSee('To be announced')
+            ->assertDontSee('PATTS Aeronautical Engineering Research Organization (AERO)')
+            ->assertDontSee('href="https://saepscf.com/"', false);
+    }
+
+    public function test_home_network_lists_both_school_chapters_with_short_descriptions(): void
+    {
+        $response = $this->get(route('home'))->assertOk()->assertSee('SAEP-EMEA')->assertSee('SAEP-SCF - Student Chapters Federation')
+            ->assertSee('Holy Angel University - SAEP-HAUSC')->assertSee('SAEP-MMCL')
+            ->assertDontSee('School-Based Organizations')->assertSee('A student-representative federation focused on the rights and welfare of aviation students.');
+
+        preg_match('/<section class="home-network-preview".*?<\/section>/s', $response->getContent(), $matches);
+        $this->assertArrayHasKey(0, $matches);
+        $this->assertSame(4, substr_count($matches[0], 'network-preview-card'));
+        $this->assertSame(4, substr_count($matches[0], 'network-preview-description'));
     }
 
     public function test_home_and_about_show_the_complete_supplied_mission_and_vision(): void

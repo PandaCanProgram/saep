@@ -13,6 +13,6 @@
                 <div class="admin-empty"><h3>Your next update starts here.</h3><p>Add news to share with the society.</p></div>
             @endforelse
         </section>
-        <aside class="admin-panel admin-getting-started"><span class="eyebrow">Ready for takeoff</span><h2>One workspace.<br>Every society update.</h2><p>Save a draft, preview your update, and publish when it is ready.</p><a href="{{ route('admin.articles.create', ['type' => 'news']) }}">Share society news <x-icon name="arrow-up-right" /></a><a href="{{ route('admin.officers.index') }}">Update the About Us officers <x-icon name="arrow-up-right" /></a></aside>
+        <aside class="admin-panel admin-getting-started"><span class="eyebrow">Ready for takeoff</span><h2>One workspace.<br>Every society update.</h2><p>Save a draft, preview your update, and publish when it is ready.</p><a href="{{ route('admin.articles.create', ['type' => 'news']) }}">Share society news <x-icon name="arrow-up-right" /></a><a href="{{ route('admin.officers.index') }}">Update the About Us officers <x-icon name="arrow-up-right" /></a><a href="{{ route('admin.member-sectors.index') }}">Update member statistics <x-icon name="arrow-up-right" /></a></aside>
     </div>
 </x-admin-layout>

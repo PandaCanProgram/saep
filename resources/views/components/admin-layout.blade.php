@@ -23,6 +23,7 @@
                     <a href="{{ route('admin.articles.index', ['type' => $key]) }}" @if($section === $key) aria-current="page" @endif><span aria-hidden="true">▤</span> {{ $label }}</a>
                 @endforeach
                 <a href="{{ route('admin.officers.index') }}" @if($section === 'officers') aria-current="page" @endif><span aria-hidden="true">◎</span> Officers</a>
+                <a href="{{ route('admin.member-sectors.index') }}" @if($section === 'member-statistics') aria-current="page" @endif><span aria-hidden="true">#</span> Member Statistics</a>
             </nav>
             <div class="admin-sidebar-bottom">
                 <span class="admin-nav-label">Account</span>
