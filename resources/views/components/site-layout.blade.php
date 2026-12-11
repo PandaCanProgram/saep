@@ -21,7 +21,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="has-social-rail">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="utility-bar"><div class="site-container flex items-center justify-between gap-4"><span>Advancing aerospace. Connecting engineers.</span><span class="utility-location"><x-icon name="globe" /> Philippines · Since 1950</span></div></div>
     <header class="site-header">
@@ -38,6 +38,7 @@
             </nav>
         </div>
     </header>
+    <x-social-links />
     <main id="main-content">{{ $slot }}</main>
     <footer class="site-footer">
         <div class="site-container footer-top">

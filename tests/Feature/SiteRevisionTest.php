@@ -27,6 +27,21 @@ class SiteRevisionTest extends TestCase
         $response->assertSee('Our mission')->assertSee('Our vision')->assertDontSee('Read the full published mission and vision')->assertSee('More about SAEP')->assertDontSee('Sample introduction')->assertDontSee('>Blog<', false)->assertDontSee('>Events<', false);
     }
 
+    public function test_public_pages_link_to_the_supplied_social_accounts_with_clear_accessible_labels(): void
+    {
+        foreach (['home', 'about'] as $page) {
+            $response = $this->get(route($page))->assertOk();
+            preg_match('/<nav[^>]*aria-label="SAEP social media".*?<\/nav>/s', $response->getContent(), $matches);
+            $this->assertArrayHasKey(0, $matches);
+            $this->assertSame(3, substr_count($matches[0], 'target="_blank" rel="noopener noreferrer"'));
+            $this->assertStringContainsString('href="https://www.facebook.com/theaeroengineer/"', $matches[0]);
+            $this->assertStringContainsString('href="https://www.instagram.com/inhinaero/"', $matches[0]);
+            $this->assertStringContainsString('href="https://www.linkedin.com/company/society-of-aerospace-engineers-of-the-philippines/"', $matches[0]);
+            $this->assertStringContainsString('SAEP LPU-C Student Chapter on Instagram (opens in a new tab)', $matches[0]);
+            $this->assertSame(3, substr_count($matches[0], 'alt=""'));
+        }
+    }
+
     public function test_about_page_shows_society_artwork_and_officers_without_sample_profile_notice(): void
     {
         Officer::factory()->create(['name' => 'Engr. Sample President', 'role' => 'President']);

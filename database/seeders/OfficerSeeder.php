@@ -16,7 +16,7 @@ class OfficerSeeder extends Seeder
         foreach (config('society.officers') as $position => $entry) {
             $officer = new Officer([
                 'name' => $entry['name'], 'role' => $entry['role'],
-                'term_start' => 2024, 'term_end' => 2025, 'sort_order' => $position,
+                'term_start' => 2024, 'term_end' => 2027, 'sort_order' => $position,
                 'is_visible' => true,
             ]);
             $officer->portrait_left = $entry['portrait_left'];

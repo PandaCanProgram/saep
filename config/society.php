@@ -3,6 +3,11 @@
 return [
     'name' => 'Society of Aerospace Engineers of the Philippines',
     'email' => env('SAEP_CONTACT_EMAIL', 'info@saep.ph'),
+    'social_links' => [
+        ['platform' => 'facebook', 'label' => 'SAEP on Facebook', 'tooltip' => 'Facebook', 'url' => 'https://www.facebook.com/theaeroengineer/', 'icon' => 'images/social-facebook.svg'],
+        ['platform' => 'instagram', 'label' => 'SAEP LPU-C Student Chapter on Instagram', 'tooltip' => 'Instagram - LPU-C chapter', 'url' => 'https://www.instagram.com/inhinaero/', 'icon' => 'images/social-instagram.svg'],
+        ['platform' => 'linkedin', 'label' => 'SAEP on LinkedIn', 'tooltip' => 'LinkedIn', 'url' => 'https://www.linkedin.com/company/society-of-aerospace-engineers-of-the-philippines/', 'icon' => 'images/social-linkedin.svg'],
+    ],
     'profile' => [
         'summary' => 'SAEP is the Philippine professional society for aeronautical engineers, supporting the growth of the profession and its recognition in the international aviation community.',
         'introduction' => 'Formed in 1950 by aeronautical engineering graduates led by Dr. Gregorio Y. Zara, SAEP received PRC accreditation as the national professional organization for aeronautical engineers in 1984. It is also a member of the Philippine Technological Council.',
@@ -46,7 +51,7 @@ return [
         ['label' => '(+63) 906 412 7263', 'number' => '+639064127263'],
     ],
     'address' => 'c/o PATTS College of Aeronautics, Lombos Avenue, San Isidro, Parañaque City 1700, Philippines',
-    'officer_term' => '2024–2025',
+    'officer_term' => '2024–2027',
     'assets' => [
         'logo' => 'images/saep-logo.jpg',
         'board' => 'images/saep-board-2024-2025.png',

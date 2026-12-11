@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Article;
+use App\Models\Officer;
 use Database\Seeders\OfficerSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
@@ -43,8 +44,27 @@ class SocietyPagesTest extends TestCase
         $this->seed(OfficerSeeder::class);
         $response = $this->get(route('about'));
 
-        $response->assertOk()->assertSee('2024–2025')->assertSee('Dr. Jay Jack R. Manzano')
+        $response->assertOk()->assertSee('2024–2027')->assertDontSee('2024–2025')->assertSee('Dr. Jay Jack R. Manzano')
             ->assertSee('President')->assertDontSee('View original board roster');
+    }
+
+    public function test_existing_2024_officers_receive_the_extended_term_without_changing_other_boards(): void
+    {
+        $officer = Officer::factory()->create(['term_start' => 2024, 'term_end' => 2025, 'name' => 'Existing officer']);
+        $otherBoard = Officer::factory()->create(['term_start' => 2022, 'term_end' => 2023]);
+        $migration = require database_path('migrations/2026_12_11_035447_extend_2024_officer_term_to_2027.php');
+
+        $migration->up();
+
+        $this->assertSame(2027, $officer->fresh()->term_end);
+        $this->assertSame('Existing officer', $officer->fresh()->name);
+        $this->assertSame(2023, $otherBoard->fresh()->term_end);
+        $this->get(route('about', ['term' => '2024-2027']))->assertOk()->assertSee('Existing officer');
+
+        $migration->down();
+
+        $this->assertSame(2025, $officer->fresh()->term_end);
+        $this->assertSame(2023, $otherBoard->fresh()->term_end);
     }
 
     public function test_membership_page_includes_the_decoded_application_link_and_qr(): void
