@@ -675,7 +675,7 @@ a.category-label:hover { text-decoration: underline; }
 .society-hero-image figcaption { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; gap: 9px; align-items: center; color: white; background: var(--color-ink); padding: 13px 17px; font-size: 11px; }
 .society-hero-image .status-dot { background: var(--color-brand-yellow); }
 .home-about-preview { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); border-block: 1px solid var(--color-line); padding: 52px 0; gap: 75px; align-items: center; }
-.home-about-mark { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 35px 25px; background: #f2f4fb; border-bottom: 3px solid var(--color-brand-yellow); }
+.home-about-mark { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 35px 25px; background: #fff; border-bottom: 3px solid var(--color-brand-yellow); }
 .home-about-mark img { width: 135px; height: 135px; object-fit: contain; }
 .home-about-mark > span { font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -.035em; }
 .home-about-copy h2, .society-profile h2 { font-size: 37px; line-height: 1.2; letter-spacing: -.045em; font-weight: 500; margin: 13px 0 20px; }
