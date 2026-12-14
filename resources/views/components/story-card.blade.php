@@ -1,7 +1,7 @@
 @props(['article'])
 <article {{ $attributes->merge(['class' => 'story-card']) }}>
     <a class="story-image" href="{{ route('articles.show', $article) }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ asset($article->image ?: 'images/above-the-clouds.jpg') }}" alt="" width="800" height="540" loading="lazy" decoding="async">
+        <img src="{{ asset($article->image ?: 'images/above-the-clouds.jpg') }}" alt="" loading="lazy" decoding="async">
         <span class="image-arrow"><x-icon name="arrow-up-right" /></span>
     </a>
     <div class="story-card-content">

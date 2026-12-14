@@ -8,7 +8,7 @@
                 <div class="society-hero-actions"><a class="button button-dark" href="{{ route('about') }}">Get to know us <x-icon name="arrow-up-right" /></a><a class="text-link" href="{{ route('news.index') }}">Latest news <x-icon name="arrow-right" /></a></div>
                 <div class="society-hero-signature"><span>Philippine perspectives.</span><span>A shared aerospace outlook.</span></div>
             </div>
-            <figure class="society-hero-image society-hero-artwork"><img src="{{ asset('images/saep-front.jpg') }}" alt="SAEP emblem beside the SAEP wordmark featuring an aircraft and silhouettes of people" width="994" height="500" fetchpriority="high"><figcaption><span class="status-dot"></span> For the people behind flight.</figcaption></figure>
+            <figure class="society-hero-image society-hero-artwork"><img src="{{ asset('images/saep-front.jpg') }}?v=a743e5d8b5b1" alt="SAEP Board of Directors 2025-2027 with officer portraits and aviation imagery" width="1600" height="800" fetchpriority="high"><figcaption><span class="status-dot"></span> For the people behind flight.</figcaption></figure>
         </section>
 
         <section id="about" data-home-section tabindex="-1" class="home-about-preview" aria-labelledby="home-about-title">

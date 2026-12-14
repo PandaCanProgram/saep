@@ -6,7 +6,7 @@
         @endif
         <a class="text-link back-link" href="{{ route('news.index') }}"><x-icon name="arrow-left" /> Back to news</a>
         <header class="article-header"><h1>{{ $article->title }}</h1><p class="article-deck">{{ $article->excerpt }}</p><div class="article-byline"><div class="author-mark" aria-hidden="true">SJ</div><div><strong>{{ $article->author_name }}</strong><div class="story-meta"><time datetime="{{ $displayDate->toDateString() }}">{{ $displayDate->format('F j, Y') }}</time></div></div></div></header>
-        @if($article->image)<figure class="article-figure"><img src="{{ asset($article->image) }}" alt="{{ $article->image_alt }}" width="1400" height="850" fetchpriority="high"><figcaption>{{ $article->image_alt }}</figcaption></figure>@endif
+        @if($article->image)<figure class="article-figure"><img src="{{ asset($article->image) }}" alt="{{ $article->image_alt }}" fetchpriority="high"><figcaption>{{ $article->image_alt }}</figcaption></figure>@endif
         <div class="article-reading-layout">
             <aside class="article-rail"><span class="eyebrow">The SAEP Newsroom</span><p>Updates from<br>our society.</p><button class="button button-outline copy-link" type="button" data-copy-link hidden><x-icon name="copy" /> Copy link</button><span class="copy-status" role="status" data-copy-status></span></aside>
             <div class="article-body">
