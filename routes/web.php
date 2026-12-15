@@ -40,5 +40,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'auth.session', 'can
     Route::get('/articles/{article}/preview', [Admin\ArticleController::class, 'preview'])->name('articles.preview');
     Route::resource('articles', Admin\ArticleController::class)->except('show');
     Route::resource('officers', Admin\OfficerController::class)->except('show');
+    Route::resource('sub-organizations', Admin\SubOrganizationController::class)->parameters(['sub-organizations' => 'subOrganization'])->except('show');
     Route::resource('member-sectors', Admin\MemberSectorController::class)->parameters(['member-sectors' => 'memberSector'])->except('show');
 });

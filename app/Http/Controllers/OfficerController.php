@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Officer;
+use App\Models\SubOrganization;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -16,6 +17,8 @@ class OfficerController extends Controller
         abort_if(isset($filters['term']) && $selectedTerm === null, 404);
         $officers = $selectedTerm ? Officer::visible()->where('term_start', $selectedTerm->term_start)->where('term_end', $selectedTerm->term_end)->orderBy('sort_order')->orderBy('id')->get() : collect();
 
-        return view('about', compact('officers', 'terms', 'selectedTerm'));
+        [$schoolOrganizations, $organizations] = SubOrganization::visible()->ordered()->get()->partition(fn (SubOrganization $organization): bool => $organization->type === 'School organization');
+
+        return view('about', compact('officers', 'terms', 'selectedTerm', 'organizations', 'schoolOrganizations'));
     }
 }
