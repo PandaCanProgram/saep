@@ -1,0 +1,14 @@
+<x-admin-layout :title="$subOrganization->name.' officers'" section="sub-organizations">
+    <a class="text-link admin-back" href="{{ route('admin.sub-organizations.index') }}"><x-icon name="arrow-left" /> Sub-organizations</a>
+    <header class="admin-page-heading"><div><span class="eyebrow">{{ $subOrganization->name }}</span><h1>Organization officers<em>.</em></h1><p>Manage this organization's roster. Photos are optional and can be added later.</p></div><a class="button button-dark" href="{{ route('admin.sub-organizations.officers.create', $subOrganization) }}">Add officer <x-icon name="arrow-up-right" /></a></header>
+    <section class="admin-panel admin-list-panel"><div class="admin-list-toolbar"><span>{{ $officers->total() }} {{ \Illuminate\Support\Str::plural('officer', $officers->total()) }}</span><a class="text-link" href="{{ route('admin.sub-organizations.edit', $subOrganization) }}">Edit organization profile <x-icon name="arrow-right" /></a></div>
+        <div class="admin-table-scroll"><table class="admin-table"><thead><tr><th scope="col">Officer</th><th scope="col">Term</th><th scope="col">Visibility</th><th scope="col">Order</th><th scope="col" class="admin-actions-heading">Actions</th></tr></thead><tbody>
+            @forelse($officers as $officer)
+                <tr><td><div class="admin-officer-cell"><x-officer-avatar :officer="$officer" :silhouette="true" /><div><a class="admin-table-title" href="{{ route('admin.sub-organizations.officers.edit', [$subOrganization, $officer]) }}">{{ $officer->name }}</a><span class="admin-table-meta">{{ $officer->role }}</span></div></div></td><td>{{ $officer->termLabel() ?? '—' }}</td><td>{{ $officer->is_visible ? 'Visible' : 'Hidden' }}</td><td>{{ $officer->sort_order }}</td><td><div class="admin-row-actions"><a href="{{ route('admin.sub-organizations.officers.edit', [$subOrganization, $officer]) }}">Edit<span class="sr-only"> {{ $officer->name }}</span></a><form action="{{ route('admin.sub-organizations.officers.destroy', [$subOrganization, $officer]) }}" method="POST" data-delete-form data-item-title="{{ $officer->name }}">@csrf @method('DELETE')<button class="admin-delete" type="submit">Delete<span class="sr-only"> {{ $officer->name }}</span></button></form></div></td></tr>
+            @empty
+                <tr><td colspan="5"><div class="admin-empty"><h2>Add this organization's first officer.</h2><p>Enter their name and position. A default profile silhouette appears until you upload a photo.</p></div></td></tr>
+            @endforelse
+        </tbody></table></div>@if($officers->hasPages())<div class="admin-pagination">{{ $officers->links() }}</div>@endif
+    </section>
+    <p class="admin-help admin-list-note">Visible officers appear under this organization on About Us. The organization must also be visible.</p>
+</x-admin-layout>

@@ -8,8 +8,10 @@ use App\Http\Requests\Admin\ArticleRequest;
 use App\Models\Article;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
@@ -23,7 +25,7 @@ class ArticleController extends Controller
         $articles = Article::query()
             ->where('category', $type)
             ->when($search !== '', fn ($query) => $query->whereLike('title', '%'.$search.'%'))
-            ->latest('updated_at')->orderByDesc('id')->paginate(12)->withQueryString();
+            ->displayOrder()->paginate(12)->withQueryString();
 
         return view('admin.articles.index', compact('articles', 'type', 'search'));
     }
@@ -32,7 +34,7 @@ class ArticleController extends Controller
     {
         $filters = $request->validate(['type' => ['sometimes', Rule::in(array_keys(Article::CONTENT_TYPES))]]);
         $type = $filters['type'] ?? 'news';
-        $article = new Article;
+        $article = new Article(['sort_order' => $this->nextDisplayOrder(Article::query()->where('category', $type)->pluck('sort_order')->all())]);
 
         return view('admin.articles.form', compact('article', 'type'));
     }
@@ -98,7 +100,24 @@ class ArticleController extends Controller
         }
 
         try {
-            $article->fill($data)->save();
+            DB::transaction(function () use ($article, $data): void {
+                $positions = Article::query()->where('category', $article->category ?? $data['category'])
+                    ->orderBy('id')->lockForUpdate()->get(['id', 'sort_order']);
+                $previousOrder = $article->exists
+                    ? (int) $positions->firstWhere('id', $article->id)->sort_order
+                    : $this->nextDisplayOrder($positions->pluck('sort_order')->all());
+                $requestedOrder = isset($data['sort_order']) ? (int) $data['sort_order'] : $previousOrder;
+
+                if ($requestedOrder !== $previousOrder) {
+                    $occupant = $positions->firstWhere('sort_order', $requestedOrder);
+                    if ($occupant !== null) {
+                        Article::query()->whereKey($occupant->id)->update(['sort_order' => $previousOrder]);
+                    }
+                }
+
+                $data['sort_order'] = $requestedOrder;
+                $article->fill($data)->save();
+            });
         } catch (Throwable $exception) {
             $images->delete($newImage);
             throw $exception;
@@ -107,6 +126,23 @@ class ArticleController extends Controller
         if ($article->image !== $previousImage) {
             $images->delete($previousImage);
         }
+    }
+
+    /** @param array<int, int> $usedOrders */
+    private function nextDisplayOrder(array $usedOrders): int
+    {
+        $next = $usedOrders === [] ? 0 : max($usedOrders) + 1;
+        if ($next <= 999) {
+            return $next;
+        }
+
+        for ($position = 0; $position <= 999; $position++) {
+            if (! in_array($position, $usedOrders, true)) {
+                return $position;
+            }
+        }
+
+        throw ValidationException::withMessages(['sort_order' => 'All display order numbers from 0 to 999 are in use. Remove an unused news item before adding another.']);
     }
 
     private function generateSlug(string $title): string

@@ -15,7 +15,7 @@ class ArticleController extends Controller
         return view('articles.show', [
             'article' => $article,
             'relatedArticles' => Article::published()->whereKeyNot($article->id)
-                ->whereIn('category', array_keys(Article::NEWS_CATEGORIES))->latest('published_at')->limit(3)->get(),
+                ->whereIn('category', array_keys(Article::NEWS_CATEGORIES))->displayOrder()->limit(3)->get(),
         ]);
     }
 

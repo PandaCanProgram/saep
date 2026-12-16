@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\ContentImages;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SubOrganizationRequest;
 use App\Models\SubOrganization;
@@ -12,7 +13,7 @@ class SubOrganizationController extends Controller
 {
     public function index(): View
     {
-        return view('admin.sub-organizations.index', ['organizations' => SubOrganization::ordered()->paginate(15)]);
+        return view('admin.sub-organizations.index', ['organizations' => SubOrganization::ordered()->withCount('officers')->paginate(15)]);
     }
 
     public function create(): View
@@ -39,9 +40,13 @@ class SubOrganizationController extends Controller
         return redirect()->route('admin.sub-organizations.edit', $subOrganization)->with('status', 'Sub-organization updated.');
     }
 
-    public function destroy(SubOrganization $subOrganization): RedirectResponse
+    public function destroy(SubOrganization $subOrganization, ContentImages $images): RedirectResponse
     {
+        $portraits = $subOrganization->officers()->pluck('image');
         $subOrganization->delete();
+        foreach ($portraits as $portrait) {
+            $images->delete($portrait);
+        }
 
         return redirect()->route('admin.sub-organizations.index')->with('status', 'Sub-organization deleted.');
     }

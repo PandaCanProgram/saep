@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Officer;
 use App\Models\SubOrganization;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -17,7 +18,7 @@ class OfficerController extends Controller
         abort_if(isset($filters['term']) && $selectedTerm === null, 404);
         $officers = $selectedTerm ? Officer::visible()->where('term_start', $selectedTerm->term_start)->where('term_end', $selectedTerm->term_end)->orderBy('sort_order')->orderBy('id')->get() : collect();
 
-        [$schoolOrganizations, $organizations] = SubOrganization::visible()->ordered()->get()->partition(fn (SubOrganization $organization): bool => $organization->type === 'School organization');
+        [$schoolOrganizations, $organizations] = SubOrganization::visible()->ordered()->with(['officers' => fn (HasMany $query) => $query->visible()])->get()->partition(fn (SubOrganization $organization): bool => $organization->type === 'School organization');
 
         return view('about', compact('officers', 'terms', 'selectedTerm', 'organizations', 'schoolOrganizations'));
     }

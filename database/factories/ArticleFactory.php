@@ -26,6 +26,7 @@ class ArticleFactory extends Factory
             'published_at' => null,
             'is_featured' => false,
             'is_demo' => false,
+            'sort_order' => 0,
         ];
     }
 

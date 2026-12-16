@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'type', 'preview_description', 'description', 'leadership_label', 'leadership_name', 'contact_label', 'contact_person', 'email', 'phone', 'phone_number', 'location', 'address', 'website', 'social_links', 'sort_order', 'is_visible'])]
 class SubOrganization extends Model
@@ -36,6 +37,12 @@ class SubOrganization extends Model
     protected function ordered(Builder $query): void
     {
         $query->orderBy('sort_order')->orderBy('id');
+    }
+
+    /** @return HasMany<SubOrganizationOfficer, $this> */
+    public function officers(): HasMany
+    {
+        return $this->hasMany(SubOrganizationOfficer::class)->orderBy('sort_order')->orderBy('id');
     }
 
     public function phoneNumber(): string

@@ -28,6 +28,7 @@
         <aside class="admin-editor-side">
             <section class="admin-panel admin-form"><h2>Publishing</h2>
                 <div class="form-field"><label for="status">Status</label><select id="status" name="status"><option value="draft" @selected(old('status', $article->published_at ? 'published' : 'draft') === 'draft')>Draft — keep private</option><option value="published" @selected(old('status', $article->published_at ? 'published' : 'draft') === 'published')>Published</option></select></div>
+                <div class="form-field"><label for="sort_order">Display order</label><input type="number" id="sort_order" name="sort_order" value="{{ $value('sort_order', $article->sort_order ?? 0) }}" min="0" max="999" step="1" required aria-describedby="sort-order-help" @error('sort_order') aria-invalid="true" @enderror><small id="sort-order-help">Lower numbers appear first, starting at 0. Choosing an occupied number swaps the two news items. New posts use the next available number by default.</small></div>
                 <input type="hidden" name="is_featured" value="0">
                 <button class="button button-dark" type="submit">{{ $editing ? 'Save changes' : 'Create post' }} <x-icon name="arrow-right" /></button><p class="admin-help">Published posts appear as soon as you save. Drafts stay private.</p>
             </section>

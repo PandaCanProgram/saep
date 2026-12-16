@@ -33,6 +33,8 @@
             <div class="form-field"><label for="sort_order">Display order <span>*</span></label><input id="sort_order" name="sort_order" type="number" value="{{ $value('sort_order', $subOrganization->sort_order) }}" min="0" max="999" step="1" required @error('sort_order') aria-invalid="true" @enderror><small>Lower numbers appear first. School organizations stay grouped on About Us.</small></div>
             <input type="hidden" name="is_visible" value="0"><label class="admin-checkbox"><input type="checkbox" name="is_visible" value="1" @checked((bool) $value('is_visible', $subOrganization->is_visible))> Show on the website</label>
             <p class="admin-help">Saved changes appear on Home and About Us immediately when this organization is visible.</p><button class="button button-dark" type="submit">{{ $editing ? 'Save changes' : 'Add organization' }} <x-icon name="arrow-right" /></button>
-        </section></aside>
+        </section>
+        @if($editing)<section class="admin-panel admin-form"><h2>Organization officers</h2><p class="admin-help">Add and update this organization's officers. Profile photos are optional.</p><a class="button button-outline" href="{{ route('admin.sub-organizations.officers.index', $subOrganization) }}">Manage officers <x-icon name="arrow-right" /></a></section>@endif
+        </aside>
     </form>
 </x-admin-layout>

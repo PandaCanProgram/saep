@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'slug', 'excerpt', 'content', 'category', 'author_name', 'image', 'image_alt', 'published_at', 'is_featured', 'is_demo'])]
+#[Fillable(['title', 'slug', 'excerpt', 'content', 'category', 'author_name', 'image', 'image_alt', 'published_at', 'is_featured', 'is_demo', 'sort_order'])]
 class Article extends Model
 {
     /** @use HasFactory<ArticleFactory> */
@@ -46,6 +46,7 @@ class Article extends Model
             'published_at' => 'datetime',
             'is_featured' => 'boolean',
             'is_demo' => 'boolean',
+            'sort_order' => 'integer',
         ];
     }
 
@@ -59,6 +60,13 @@ class Article extends Model
     protected function published(Builder $query): void
     {
         $query->whereNotNull('published_at')->where('published_at', '<=', now());
+    }
+
+    /** @param Builder<Article> $query */
+    #[Scope]
+    protected function displayOrder(Builder $query): void
+    {
+        $query->orderBy('sort_order')->latest('published_at')->orderByDesc('id');
     }
 
     public function categoryLabel(): string

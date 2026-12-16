@@ -19,7 +19,7 @@ class HomeController extends Controller
         return view('welcome', [
             'networkPreview' => $networkPreview,
             'news' => Article::published()->whereIn('category', array_keys(Article::NEWS_CATEGORIES))
-                ->latest('published_at')->orderByDesc('id')->limit(3)->get(),
+                ->displayOrder()->limit(3)->get(),
         ]);
     }
 }

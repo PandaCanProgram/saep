@@ -19,7 +19,7 @@ class NewsController extends Controller
             'category' => $category,
             'articles' => Article::published()->whereIn('category', array_keys(Article::NEWS_CATEGORIES))
                 ->when($category !== '', fn (Builder $query): Builder => $query->where('category', $category))
-                ->latest('published_at')->paginate(9)->withQueryString(),
+                ->displayOrder()->paginate(9)->withQueryString(),
         ]);
     }
 }

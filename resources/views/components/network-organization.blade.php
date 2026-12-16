@@ -15,3 +15,14 @@
         </dd></div>
     @endif
 </dl>
+
+@if($organization->officers->isNotEmpty())
+    <div class="network-officers" role="group" aria-label="{{ $organization->name }} officers">
+        <p class="network-officers-heading">Officers</p>
+        <ul class="network-officer-grid">
+            @foreach($organization->officers as $officer)
+                <li class="network-officer"><x-officer-avatar :officer="$officer" :silhouette="true" /><div><strong>{{ $officer->name }}</strong><span>{{ $officer->role }}</span>@if($officer->termLabel())<small>{{ $officer->termLabel() }}</small>@endif</div></li>
+            @endforeach
+        </ul>
+    </div>
+@endif
