@@ -5,7 +5,7 @@ return [
     'email' => env('SAEP_CONTACT_EMAIL', 'info@saep.ph'),
     'social_links' => [
         ['platform' => 'facebook', 'label' => 'SAEP on Facebook', 'tooltip' => 'Facebook', 'url' => 'https://www.facebook.com/theaeroengineer/', 'icon' => 'images/social-facebook.svg'],
-        ['platform' => 'instagram', 'label' => 'SAEP LPU-C Student Chapter on Instagram', 'tooltip' => 'Instagram - LPU-C chapter', 'url' => 'https://www.instagram.com/inhinaero/', 'icon' => 'images/social-instagram.svg'],
+        ['platform' => 'instagram', 'label' => 'SAEP on Instagram', 'tooltip' => 'Instagram', 'url' => 'https://www.instagram.com/saep.organization/', 'icon' => 'images/social-instagram.svg'],
         ['platform' => 'linkedin', 'label' => 'SAEP on LinkedIn', 'tooltip' => 'LinkedIn', 'url' => 'https://www.linkedin.com/company/society-of-aerospace-engineers-of-the-philippines/', 'icon' => 'images/social-linkedin.svg'],
     ],
     'profile' => [

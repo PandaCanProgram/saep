@@ -35,9 +35,9 @@ class SiteRevisionTest extends TestCase
             $this->assertArrayHasKey(0, $matches);
             $this->assertSame(3, substr_count($matches[0], 'target="_blank" rel="noopener noreferrer"'));
             $this->assertStringContainsString('href="https://www.facebook.com/theaeroengineer/"', $matches[0]);
-            $this->assertStringContainsString('href="https://www.instagram.com/inhinaero/"', $matches[0]);
+            $this->assertStringContainsString('href="https://www.instagram.com/saep.organization/"', $matches[0]);
             $this->assertStringContainsString('href="https://www.linkedin.com/company/society-of-aerospace-engineers-of-the-philippines/"', $matches[0]);
-            $this->assertStringContainsString('SAEP LPU-C Student Chapter on Instagram (opens in a new tab)', $matches[0]);
+            $this->assertStringContainsString('SAEP on Instagram (opens in a new tab)', $matches[0]);
             $this->assertSame(3, substr_count($matches[0], 'alt=""'));
         }
     }
